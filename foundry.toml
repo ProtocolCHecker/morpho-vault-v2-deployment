@@ -1,0 +1,24 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.28"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+
+# Remappings for vault-v2 dependencies
+remappings = [
+    "forge-std/=lib/forge-std/src/",
+    "vault-v2/=lib/vault-v2/src/",
+    "@openzeppelin/=lib/openzeppelin-contracts/",
+]
+
+[rpc_endpoints]
+base = "${BASE_RPC_URL}"
+mainnet = "${MAINNET_RPC_URL}"
+
+[etherscan]
+base = { key = "${BASESCAN_API_KEY}", url = "https://api.basescan.org/api" }
+mainnet = { key = "${ETHERSCAN_API_KEY}" }
